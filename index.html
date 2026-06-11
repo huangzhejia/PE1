@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI智能体育与健康教育教学互动平台</title>
+    <!-- 引入 Tailwind CSS 提供现代化的 UI 样式 -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- 引入 Lucide Icons 图标库 -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* 自定义打字机和加载动画 */
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .pulse-soft {
+            animation: softPulse 2s infinite;
+        }
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.02); opacity: 0.9; }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl shadow-md shadow-indigo-200">
+                    <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-slate-900 leading-tight">SmartHealth AI</h1>
+                    <p class="text-xs text-slate-500">生成式体育与健康教育互动课堂</p>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-1">
+                <button onclick="scrollToSection('ai-generator')" class="px-4 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 rounded-lg">AI 处方定制</button>
+                <button onclick="scrollToSection('knowledge-hub')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">健康知识库</button>
+                <button onclick="scrollToSection('action-correction')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">动作规范纠错</button>
+                <button onclick="scrollToSection('data-dashboard')" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-lg transition">教学评价看板</button>
+            </nav>
+            <div class="flex items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                    AI 教学引擎已就绪
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+        
+        <!-- Banner 欢迎区域 -->
+        <section class="relative bg-gradient-to-r from-indigo-900 via-indigo-800 to-slate-900 rounded-3xl overflow-hidden shadow-xl text-white p-8 md:p-12">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(99,102,241,0.15),transparent_50%)]"></div>
+            <div class="relative max-w-2xl space-y-4">
+                <span class="bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs px-3 py-1 rounded-full font-medium tracking-wide uppercase">中学/大学 体育健康数字课程</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold tracking-tight">生成式AI体育教学工作坊</h2>
+                <p class="text-slate-300 text-base md:text-lg leading-relaxed">
+                    融合人工智能与运动科学，通过个性化“运动处方”生成、互动式健康风险评估及动作纠错模拟，打造沉浸式、全方位的现代化健康教育新型课堂。
+                </p>
+                <div class="pt-2 flex flex-wrap gap-4">
+                    <div class="flex items-center gap-2 text-sm text-slate-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i> 个性化体能设计
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i data-lucide="shield-check" class="w-4 h-4 text-amber-400"></i> 运动安全风险预警
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-slate-300 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
+                        <i data-lucide="apple" class="w-4 h-4 text-rose-400"></i> 膳食营养智能推荐
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块一：AI 运动处方与健康生成器 -->
+        <section id="ai-generator" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+            <!-- 左侧：输入控制面板 -->
+            <div class="lg:col-span-5 p-6 md:p-8 border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/50">
+                <div class="flex items-center gap-2 mb-6">
+                    <div class="bg-indigo-100 text-indigo-700 p-1.5 rounded-lg">
+                        <i data-lucide="sliders" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900">第一步：输入体质数据</h3>
+                        <p class="text-xs text-slate-500">AI 将根据您的身体指标进行智能化推演</p>
+                    </div>
+                </div>
+
+                <form id="health-form" class="space-y-4" onsubmit="generateAIPlan(event)">
+                    <!-- 基本信息 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">年龄</label>
+                            <input type="number" id="age" required min="12" max="60" value="16" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">性别</label>
+                            <select id="gender" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                                <option value="male">男</option>
+                                <option value="female">女</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- 身高体重 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">身高 (cm)</label>
+                            <input type="number" id="height" required min="100" max="220" value="172" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-600 mb-1">体重 (kg)</label>
+                            <input type="number" id="weight" required min="30" max="150" value="65" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- 运动基础 -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">日常运动经验</label>
+                        <select id="fitness-level" class="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500">
+                            <option value="beginner">零基础 / 极少运动 (久坐)</option>
+                            <option value="intermediate">初级 / 每周1-2次轻度运动</option>
+                            <option value="advanced">中高级 / 经常参加体育训练</option>
+                        </select>
+                    </div>
+
+                    <!-- 核心诉求 -->
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-1">首要期望改善的健康目标</label>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="border border-slate-200 bg-white p-3 rounded-lg flex flex-col justify-between cursor-pointer hover:border-indigo-500 transition">
+                                <input type="radio" name="goal" value="fat-loss" checked class="sr-only peer">
+                                <div class="flex items-center justify-between peer-checked:text-indigo-600">
+                                    <span class="text-sm font-medium">减脂瘦身</span>
+                                    <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+                                </div>
+                                <span class="text-[10px] text-slate-400 mt-1">控制体脂率与科学减重</span>
+                            </label>
+                            <label class="border border-slate-200 bg-white p-3 rounded-lg flex flex-col justify-between cursor-pointer hover:border-indigo-500 transition">
+                                <input type="radio" name="goal" value="muscle-gain" class="sr-only peer">
+                                <div class="flex items-center justify-between peer-checked:text-indigo-600">
+                                    <span class="text-sm font-medium">强体增肌</span>
+                                    <i data-lucide="dumbbell" class="w-4 h-4 text-blue-500"></i>
+                                </div>
+                                <span class="text-[10px] text-slate-400 mt-1">提升骨骼肌力量与爆发力</span>
+                            </label>
+                            <label class="border border-slate-200 bg-white p-3 rounded-lg flex flex-col justify-between cursor-pointer hover:border-indigo-500 transition">
+                                <input type="radio" name="goal" value="cardio" class="sr-only peer">
+                                <div class="flex items-center justify-between peer-checked:text-indigo-600">
+                                    <span class="text-sm font-medium">心肺耐力</span>
+                                    <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-500"></i>
+                                </div>
+                                <span class="text-[10px] text-slate-400 mt-1">强化中长跑与耐力指标</span>
+                            </label>
+                            <label class="border border-slate-200 bg-white p-3 rounded-lg flex flex-col justify-between cursor-pointer hover:border-indigo-500 transition">
+                                <input type="radio" name="goal" value="sedentary" class="sr-only peer">
+                                <div class="flex items-center justify-between peer-checked:text-indigo-600">
+                                    <span class="text-sm font-medium">久坐体态</span>
+                                    <i data-lucide="accessibility" class="w-4 h-4 text-emerald-500"></i>
+                                </div>
+                                <span class="text-[10px] text-slate-400 mt-1">缓解肩颈酸痛与纠正不良体态</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 按钮 -->
+                    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm py-3 px-4 rounded-xl shadow-lg shadow-indigo-200 transition duration-150 flex items-center justify-center gap-2 mt-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        生成AI定制化运动处方
+                    </button>
+                </form>
+            </div>
+
+            <!-- 右侧：AI 动态输出大屏 -->
+            <div class="lg:col-span-7 p-6 md:p-8 flex flex-col bg-white">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-2 h-2 rounded-full bg-indigo-500 animate-ping"></div>
+                        <h3 class="text-base font-bold text-slate-900">AI 生成报告看板</h3>
+                    </div>
+                    <button onclick="window.print()" class="text-xs text-slate-500 hover:text-slate-800 flex items-center gap-1 bg-slate-100 hover:bg-slate-200 px-2.5 py-1.5 rounded-lg transition">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i> 打印 / 导出
+                    </button>
+                </div>
+
+                <!-- 默认占位或加载状态 -->
+                <div id="ai-placeholder" class="flex-1 flex flex-col items-center justify-center text-center py-12 space-y-3">
+                    <div class="w-16 h-16 bg-slate-50 border border-slate-200 text-slate-400 rounded-2xl flex items-center justify-center text-xl">
+                        <i data-lucide="bot" class="w-8 h-8 text-slate-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium text-slate-700">等待生成运动健康处方</p>
+                        <p class="text-xs text-slate-400 max-w-xs mt-1">请在左侧输入身高体重等数据，点击生成按钮，AI将根据最新的体育健康标准输出专属教学方案。</p>
+                    </div>
+                </div>
+
+                <!-- 模拟加载动画 -->
+                <div id="ai-loading" class="hidden flex-1 flex flex-col items-center justify-center text-center py-12 space-y-4">
+                    <div class="relative w-12 h-12">
+                        <div class="absolute inset-0 rounded-full border-4 border-indigo-100"></div>
+                        <div class="absolute inset-0 rounded-full border-4 border-indigo-600 border-t-transparent animate-spin"></div>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-sm font-medium text-indigo-600">大语言模型正在深度解析数据...</p>
+                        <p id="loading-step" class="text-xs text-slate-400 italic">正在计算BMI并校准运动风险...</p>
+                    </div>
+                </div>
+
+                <!-- 实际生成的内容容器 -->
+                <div id="ai-result" class="hidden flex-1 space-y-6">
+                    <!-- 身体基础指标栏 -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-[11px] font-medium text-slate-400 block mb-0.5">体质指数 (BMI)</span>
+                            <span id="res-bmi" class="text-lg font-bold text-slate-800">21.9</span>
+                            <span id="res-bmi-status" class="ml-1.5 text-xs font-medium px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">标准</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-[11px] font-medium text-slate-400 block mb-0.5">基础代谢估算</span>
+                            <span id="res-bmr" class="text-lg font-bold text-slate-800">1580</span>
+                            <span class="text-xs text-slate-400 ml-0.5">kcal</span>
+                        </div>
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <span class="text-[11px] font-medium text-slate-400 block mb-0.5">最大运动心率</span>
+                            <span id="res-mhr" class="text-lg font-bold text-slate-800">204</span>
+                            <span class="text-xs text-slate-400 ml-0.5">bpm</span>
+                        </div>
+                    </div>
+
+                    <!-- 核心运动处方方案 -->
+                    <div class="border border-indigo-100 bg-indigo-50/20 rounded-xl p-4 space-y-3">
+                        <div class="flex items-center gap-1.5 text-indigo-900 font-bold text-sm">
+                            <i data-lucide="clipboard-list" class="w-4 h-4 text-indigo-600"></i>
+                            <span>AI 专属课外体育锻炼方案 (单次)</span>
+                        </div>
+                        <div class="divide-y divide-indigo-100/60 text-xs text-indigo-950 space-y-2.5 pt-1">
+                            <div class="pt-0 flex items-start gap-2">
+                                <span class="bg-indigo-600 text-white px-1.5 py-0.5 rounded font-mono scale-90 origin-left">01</span>
+                                <div class="space-y-0.5">
+                                    <strong class="font-bold text-indigo-900">准备活动 (热身阶段)：</strong>
+                                    <p id="res-warmup" class="text-slate-600">动态拉伸、开合跳等，时间建议5-8分钟，使心率平稳升至110-130bpm。</p>
+                                </div>
+                            </div>
+                            <div class="pt-2 flex items-start gap-2">
+                                <span class="bg-indigo-600 text-white px-1.5 py-0.5 rounded font-mono scale-90 origin-left">02</span>
+                                <div class="space-y-0.5">
+                                    <strong class="font-bold text-indigo-900">核心训练 (主运动阶段)：</strong>
+                                    <p id="res-main" class="text-slate-600">自重抗阻训练加有氧波比跳。</p>
+                                </div>
+                            </div>
+                            <div class="pt-2 flex items-start gap-2">
+                                <span class="bg-indigo-600 text-white px-1.5 py-0.5 rounded font-mono scale-90 origin-left">03</span>
+                                <div class="space-y-0.5">
+                                    <strong class="font-bold text-indigo-900">整理放松 (拉伸阶段)：</strong>
+                                    <p id="res-cooldown" class="text-slate-600">静态拉伸大腿前侧、小腿及肩颈，全面促使肌肉乳酸代谢复原。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 膳食营养与安全建议 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border border-emerald-100 bg-emerald-50/10 rounded-xl p-4 space-y-2">
+                            <div class="flex items-center gap-1.5 text-emerald-900 font-bold text-sm">
+                                <i data-lucide="apple" class="w-4 h-4 text-emerald-600"></i>
+                                <span>AI 科学膳食指导</span>
+                            </div>
+                            <p id="res-diet" class="text-xs text-slate-600 leading-relaxed">控糖限油，增加优质蛋白质的摄入。</p>
+                        </div>
+
+                        <div class="border border-rose-100 bg-rose-50/10 rounded-xl p-4 space-y-2">
+                            <div class="flex items-center gap-1.5 text-rose-900 font-bold text-sm">
+                                <i data-lucide="shield-alert" class="w-4 h-4 text-rose-600"></i>
+                                <span>体育运动安全防护红线</span>
+                            </div>
+                            <p id="res-safety" class="text-xs text-slate-600 leading-relaxed">若出现头晕、恶心、心前区不适等症状，必须立即停止运动！</p>
+                        </div>
+                    </div>
+
+                    <!-- 专家微评 -->
+                    <div class="text-slate-500 bg-slate-50 p-3 rounded-lg border border-slate-100 text-xs flex gap-2 items-start">
+                        <i data-lucide="message-square-quote" class="w-4 h-4 text-slate-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="font-medium text-slate-700 block">AI 虚拟健康导师点评：</span>
+                            <span id="res-comment" class="italic">方案已根据中国青少年/成年人日常健康促进指南校准。</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块二：体质与健康知识互动学习库 -->
+        <section id="knowledge-hub" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">核心健康知识互动学习库</h3>
+                    <p class="text-xs text-slate-500">点击卡片即可翻转或深度探究体育必修知识要点</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 知识点1 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div class="bg-rose-50 text-rose-600 p-2 rounded-xl">
+                            <i data-lucide="bandage" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded-full">常见运动损伤</span>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-bold text-slate-900">急性扭伤的“RICE”急救原则</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">在体育锻炼中发生关节韧带扭伤时，掌握黄金处置原则是防止二次伤害的关键。</p>
+                    </div>
+                    <div id="rice-detail" class="hidden text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 space-y-1.5 text-slate-600 animate-fadeIn">
+                        <p><strong>R (Rest) 制动休息：</strong>停止运动，避免患部承重。</p>
+                        <p><strong>I (Ice) 冰敷：</strong>局部冷敷促使血管收缩，15-20分钟/次，减轻肿胀。</p>
+                        <p><strong>C (Compression) 加压包扎：</strong>使用弹性绷带进行适度固定包扎。</p>
+                        <p><strong>E (Elevation) 抬高患肢：</strong>将扭伤部位抬高至超越心脏高度，促进淋巴血液回流。</p>
+                    </div>
+                    <button onclick="toggleDetail('rice-detail', this)" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-xs py-2 rounded-lg transition flex items-center justify-center gap-1">
+                        <span>展开详解</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                </div>
+
+                <!-- 知识点2 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div class="bg-emerald-50 text-emerald-600 p-2 rounded-xl">
+                            <i data-lucide="utensils" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded-full">营养学基础</span>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-bold text-slate-900">运动后“黄金窗口期”补给</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">大强度高负荷训练结束后，身体处于能量枯竭状态，科学的膳食时间点至关重要。</p>
+                    </div>
+                    <div id="nutrition-detail" class="hidden text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 space-y-1.5 text-slate-600">
+                        <p><strong>补给时间：</strong>运动结束后的 30-60 分钟内被称为营养补给的“黄金窗口期”。</p>
+                        <p><strong>碳水化合物：</strong>摄入快糖（如香蕉、面包）能快速促进胰岛素分泌，加速糖原合成储备。</p>
+                        <p><strong>优质蛋白质：</strong>配合补充乳清蛋白、鸡蛋等，可高效修复因抗阻拉伸造成微创的肌肉纤维，促进肌肉维度的良性增长。</p>
+                    </div>
+                    <button onclick="toggleDetail('nutrition-detail', this)" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-xs py-2 rounded-lg transition flex items-center justify-center gap-1">
+                        <span>展开详解</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                </div>
+
+                <!-- 知识点3 -->
+                <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4 hover:shadow-md transition">
+                    <div class="flex items-start justify-between">
+                        <div class="bg-amber-50 text-amber-600 p-2 rounded-xl">
+                            <i data-lucide="timer" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] bg-slate-100 text-slate-600 font-medium px-2 py-0.5 rounded-full">超负荷与恢复</span>
+                    </div>
+                    <div>
+                        <h4 class="text-base font-bold text-slate-900">运动生理学：超补偿机制</h4>
+                        <p class="text-xs text-slate-500 mt-1 line-clamp-2">为什么身体在合理的锻炼下会变得越来越强？这来自于神秘的“超补偿理论”。</p>
+                    </div>
+                    <div id="compensation-detail" class="hidden text-xs bg-slate-50 border border-slate-100 rounded-lg p-3 space-y-1.5 text-slate-600">
+                        <p><strong>第一阶段 (消耗)：</strong>运动中体能与能源物质（如肌糖原）不断被消耗降解，各项体能机能发生暂时性衰退。</p>
+                        <p><strong>第二阶段 (恢复)：</strong>休息与膳食调理期间，身体机能和能量逐步向原本水平回升。</p>
+                        <p><strong>第三阶段 (超补偿)：</strong>在随后的特定时段，机能会超过原有标准，形成更强的运动能力。若不及时复练，增益则会消退。</p>
+                    </div>
+                    <button onclick="toggleDetail('compensation-detail', this)" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-xs py-2 rounded-lg transition flex items-center justify-center gap-1">
+                        <span>展开详解</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块三：互动动作规范纠错模拟 -->
+        <section id="action-correction" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-6">
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">AI 视觉动作捕捉与规范纠错互动模拟</h3>
+                <p class="text-xs text-slate-500">模拟真实AI教学环境，请判断以下标准健身动作的关键点，找出并纠正潜在的错误风险。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 动作图像仿真演示区 -->
+                <div class="lg:col-span-5 bg-slate-900 rounded-xl relative p-4 text-white flex flex-col justify-between min-h-[260px] shadow-inner overflow-hidden">
+                    <div class="absolute inset-0 opacity-10 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:14px_24px]"></div>
+                    <!-- 顶端状态栏 -->
+                    <div class="relative flex justify-between items-center text-xs">
+                        <div class="flex items-center gap-2 bg-black/40 px-2 py-1 rounded border border-white/10">
+                            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                            <span>AI CAMERA LIVE</span>
+                        </div>
+                        <span id="quiz-pose-title" class="font-bold text-indigo-400">当前动作：标准深蹲 (Squat)</span>
+                    </div>
+
+                    <!-- 模拟火柴人/骨骼识别线的SVG动画图形 -->
+                    <div class="relative flex items-center justify-center my-4 h-36">
+                        <svg class="w-full h-full text-indigo-400" viewBox="0 0 200 200">
+                            <!-- 背景辅助网格 -->
+                            <circle cx="100" cy="100" r="80" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" fill="none" class="opacity-20"/>
+                            
+                            <!-- 模拟骨骼点阵与连线 (深蹲姿势) -->
+                            <!-- 头部 -->
+                            <circle cx="100" cy="45" r="8" fill="currentColor" class="text-indigo-400" />
+                            <!-- 脊椎躯干 -->
+                            <line x1="100" y1="53" x2="105" y2="95" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 大腿 (错误深蹲或标准深蹲的关节弯曲) -->
+                            <line x1="105" y1="95" x2="145" y2="115" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+                            <!-- 小腿 -->
+                            <line x1="145" y1="115" x2="140" y2="165" stroke="currentColor" stroke-width="4" stroke-linecap="round" id="quiz-svg-shin"/>
+                            <!-- 错误标记雷达红圈 -->
+                            <circle id="quiz-error-circle" cx="145" cy="115" r="14" stroke="#ef4444" stroke-width="2" fill="none" class="animate-ping hidden"/>
+                            <path id="quiz-error-cross" d="M140 110l10 10M150 110l-10 10" stroke="#ef4444" stroke-width="2" class="hidden"/>
+                            
+                            <!-- 手臂前伸 -->
+                            <line x1="100" y1="60" x2="145" y2="60" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- 底端关键节点数据反馈 -->
+                    <div class="relative bg-black/50 p-2.5 rounded border border-white/5 text-[11px] grid grid-cols-2 gap-2 text-slate-300 font-mono">
+                        <div>躯干倾角：<span id="live-angle-1" class="text-emerald-400">22° (标准)</span></div>
+                        <div>膝关节角：<span id="live-angle-2" class="text-rose-400">84° (过载)</span></div>
+                    </div>
+                </div>
+
+                <!-- 交互选择答题区 -->
+                <div class="lg:col-span-7 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2">
+                        <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-1 rounded">案例纠错探究</span>
+                        <h4 id="quiz-question" class="text-base font-bold text-slate-800">在上图所示的自重深蹲动作中，AI检测到膝盖严重超过脚尖，且重心前倾。此时最主要的潜在运动风险是什么？</h4>
+                    </div>
+
+                    <!-- 选项列表 -->
+                    <div id="quiz-options" class="space-y-2.5">
+                        <button onclick="checkQuizAnswer(0, this)" class="w-full text-left text-xs p-3 border border-slate-200 hover:border-indigo-500 rounded-xl transition flex items-start gap-3">
+                            <span class="bg-slate-100 font-bold px-1.5 py-0.5 rounded text-slate-600 shrink-0">A</span>
+                            <span>引发大腿前侧四头肌强烈酸痛，降低减脂塑形的效果。</span>
+                        </button>
+                        <button onclick="checkQuizAnswer(1, this)" class="w-full text-left text-xs p-3 border border-slate-200 hover:border-indigo-500 rounded-xl transition flex items-start gap-3">
+                            <span class="bg-slate-100 font-bold px-1.5 py-0.5 rounded text-slate-600 shrink-0">B</span>
+                            <span>髌骨与膝关节腱鞘承受过大的剪切力，易导致髌骨软化症或前交叉韧带慢性损伤。</span>
+                        </button>
+                        <button onclick="checkQuizAnswer(2, this)" class="w-full text-left text-xs p-3 border border-slate-200 hover:border-indigo-500 rounded-xl transition flex items-start gap-3">
+                            <span class="bg-slate-100 font-bold px-1.5 py-0.5 rounded text-slate-600 shrink-0">C</span>
+                            <span>容易导致腰椎间盘过度受压，进而诱发急性的下背部肌肉拉伤。</span>
+                        </button>
+                    </div>
+
+                    <!-- 答题解析展示面板 -->
+                    <div id="quiz-feedback" class="hidden p-3 rounded-xl text-xs space-y-1">
+                        <!-- 动态注入对错及解析 -->
+                    </div>
+
+                    <!-- 下一题按钮 -->
+                    <div class="flex justify-end">
+                        <button onclick="loadNextQuiz()" class="text-xs bg-slate-900 hover:bg-slate-800 text-white font-medium px-4 py-2 rounded-lg flex items-center gap-1 transition">
+                            <span>切换下一个动作案例</span> <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 模块四：运动与健康大数据虚拟看板 -->
+        <section id="data-dashboard" class="space-y-4">
+            <div>
+                <h3 class="text-xl font-bold text-slate-900">班级/个人 体育健康教学评价看板</h3>
+                <p class="text-xs text-slate-500">动态监控课外体育作业落实情况及体质健康总体达标率</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <!-- 指标1 -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs font-medium text-slate-400 block">本周课外锻炼达标率</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-slate-900">92.4%</span>
+                            <span class="text-[10px] text-emerald-600 font-medium flex items-center"><i data-lucide="trending-up" class="w-2.5 h-2.5"></i> +2.1%</span>
+                        </div>
+                    </div>
+                    <div class="bg-indigo-50 text-indigo-600 p-2.5 rounded-xl">
+                        <i data-lucide="check-check" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <!-- 指标2 -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs font-medium text-slate-400 block">人均每日运动时长</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-slate-900">48.5</span>
+                            <span class="text-xs text-slate-400">分钟</span>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 text-emerald-600 p-2.5 rounded-xl">
+                        <i data-lucide="hourglass" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <!-- 指标3 -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs font-medium text-slate-400 block">高危体质预警人数</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-rose-600">2</span>
+                            <span class="text-xs text-slate-400">人(重度肥胖)</span>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50 text-rose-600 p-2.5 rounded-xl">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <!-- 指标4 -->
+                <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center justify-between">
+                    <div class="space-y-1">
+                        <span class="text-xs font-medium text-slate-400 block">AI 方案采纳满意度</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-2xl font-bold text-slate-900">98.1%</span>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 text-amber-600 p-2.5 rounded-xl">
+                        <i data-lucide="smile" class="w-5 h-5"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 模拟柱状统计图表 -->
+            <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-sm font-bold text-slate-800">各学段体质健康测试优良率走势模拟 (国家标准对照)</h4>
+                    <div class="flex gap-4 text-[10px] font-medium text-slate-500">
+                        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-indigo-500 rounded-sm"></span> 2025年</div>
+                        <div class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-indigo-200 rounded-sm"></span> 2026年 (AI融入后)</div>
+                    </div>
+                </div>
+                
+                <!-- 纯CSS/HTML复杂条形图结构 -->
+                <div class="space-y-4 pt-2">
+                    <!-- 组1 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs text-slate-600">
+                            <span>初中一年级 / 七年级</span>
+                            <span class="font-mono">74% → 86%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden flex">
+                            <div class="bg-indigo-300 h-full" style="width: 74%"></div>
+                            <div class="bg-indigo-600 h-full" style="width: 12%"></div>
+                        </div>
+                    </div>
+                    <!-- 组2 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs text-slate-600">
+                            <span>初中二年级 / 八年级</span>
+                            <span class="font-mono">71% → 89%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden flex">
+                            <div class="bg-indigo-300 h-full" style="width: 71%"></div>
+                            <div class="bg-indigo-600 h-full" style="width: 18%"></div>
+                        </div>
+                    </div>
+                    <!-- 组3 -->
+                    <div class="space-y-1">
+                        <div class="flex justify-between text-xs text-slate-600">
+                            <span>初中三年级 / 九年级 (面临中考体育)</span>
+                            <span class="font-mono">82% → 95%</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden flex">
+                            <div class="bg-indigo-300 h-full" style="width: 82%"></div>
+                            <div class="bg-indigo-600 h-full" style="width: 13%"></div>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-400 mt-4 leading-relaxed italic">
+                    * 数据说明：优良率指体测成绩达到80分以上的人数占比。通过引入AI生成式体育处方与靶向课外打卡训练后，九年级优良率有了阶梯式的跨越提升。
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-xs py-8 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="font-medium text-slate-300">智能体育与健康创新交互课堂教学示范系统</p>
+            <p>© 2026 体育健康教育联合研究中心 & 生成式AI课堂课题组. 基于标准前端工程构建.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript 交互行为逻辑代码 -->
+    <script>
+        // 初始化 Lucide 图标
+        lucide.createIcons();
+
+        // 平滑滚动定位
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 展开与折叠核心知识库卡片
+        function toggleDetail(id, btn) {
+            const detailEl = document.getElementById(id);
+            const isHidden = detailEl.classList.contains('hidden');
+            
+            if (isHidden) {
+                detailEl.classList.remove('hidden');
+                btn.innerHTML = `<span>收起详解</span> <i data-lucide="chevron-up" class="w-3 h-3"></i>`;
+            } else {
+                detailEl.classList.add('hidden');
+                btn.innerHTML = `<span>展开详解</span> <i data-lucide="chevron-down" class="w-3 h-3"></i>`;
+            }
+            lucide.createIcons();
+        }
+
+        // AI 专属处方动态生成模拟引擎
+        function generateAIPlan(event) {
+            event.preventDefault();
+
+            const placeholder = document.getElementById('ai-placeholder');
+            const loading = document.getElementById('ai-loading');
+            const result = document.getElementById('ai-result');
+            const loadingStep = document.getElementById('loading-step');
+
+            // 获取输入值
+            const age = parseInt(document.getElementById('age').value);
+            const height = parseInt(document.getElementById('height').value) / 100; // 换算成米
+            const weight = parseInt(document.getElementById('weight').value);
+            const goal = document.querySelector('input[name="goal"]:checked').value;
+            const level = document.getElementById('fitness-level').value;
+
+            // 隐藏初始界面与结果
+            placeholder.classList.add('hidden');
+            result.classList.add('hidden');
+            loading.classList.remove('hidden');
+
+            // 模拟多步骤AI分布式计算推理流
+            const steps = [
+                "正在提取体质原始数据流...",
+                "正在检索最新的《国家学生体质健康标准》数据库...",
+                "正在计算核心BMI指数与运动心脏负荷红线...",
+                "根据预设健康目标进行生成式神经网络拼装...",
+                "生成完毕！正在渲染可视化运动处方..."
+            ];
+
+            let currentStep = 0;
+            const stepInterval = setInterval(() => {
+                if (currentStep < steps.length) {
+                    loadingStep.innerText = steps[currentStep];
+                    currentStep++;
+                } else {
+                    clearInterval(stepInterval);
+                    renderAIResult(age, height, weight, goal, level);
+                }
+            }, 500);
+        }
+
+        // 处理并展现计算好的运动健康评估处方
+        function renderAIResult(age, height, weight, goal, level) {
+            const loading = document.getElementById('ai-loading');
+            const result = document.getElementById('ai-result');
+
+            // 1. 计算BMI
+            const bmi = (weight / (height * height)).toFixed(1);
+            document.getElementById('res-bmi').innerText = bmi;
+
+            let bmiStatus = "标准";
+            let bmiClass = "bg-emerald-50 text-emerald-700 border-emerald-200";
+            if (bmi < 18.5) {
+                bmiStatus = "偏瘦";
+                bmiClass = "bg-amber-50 text-amber-700 border-amber-200";
+            } else if (bmi >= 24 && bmi < 28) {
+                bmiStatus = "超重";
+                bmiClass = "bg-orange-50 text-orange-700 border-orange-200";
+            } else if (bmi >= 28) {
+                bmiStatus = "肥胖预警";
+                bmiClass = "bg-rose-50 text-rose-700 border-rose-200";
+            }
+            const statusEl = document.getElementById('res-bmi-status');
+            statusEl.innerText = bmiStatus;
+            statusEl.className = `ml-1.5 text-xs font-medium px-1.5 py-0.5 rounded ${bmiClass} border`;
+
+            // 2. 计算BMR基础代谢与最大心率 MHR
+            const bmr = Math.round(10 * weight + 6.25 * (height * 100) - 5 * age + 5);
+            document.getElementById('res-bmr').innerText = bmr;
+            const mhr = 220 - age;
+            document.getElementById('res-mhr').innerText = mhr;
+
+            // 3. 根据健康战略目标深度定制文本内容知识组合
+            let warmupStr = "", mainStr = "", cooldownStr = "", dietStr = "", safetyStr = "", commentStr = "";
+
+            if (goal === "fat-loss") {
+                warmupStr = "建议进行 5-7 分钟的动态关节热身（如波比跳热身简化版、高抬腿），小幅慢跑直至微微出汗。";
+                mainStr = `采用高强度间歇有氧训练 (HIIT)：每次进行【开合跳 45秒 + 自重深蹲 30秒 + 俯卧撑撑墙 30秒】，循环4组。${level === 'beginner' ? '初学者每组间休息60秒' : '中高级者组间休息30秒'}。`;
+                cooldownStr = "针对大腿前侧（股四头肌）、臀大肌及小腿腓肠肌进行静态拉伸，每个部位保持 20-30 秒，平复呼吸。";
+                dietStr = "严格控制精制碳水（如白米饭、面条）及高糖饮料摄入。增加膳食纤维，多吃西兰花、鸡蛋与无皮鸡胸肉。";
+                safetyStr = "减脂有氧运动心率建议控制在最大心率的 60% - 70% 之间。若产生过度喘不过气或心慌，需立刻降速并转为慢走。";
+                commentStr = "鉴于您的主要诉求是减脂，该处方侧重于在安全的范围内尽可能提高靶心率，创造热量缺口。持之以恒是成功的核心。";
+            } else if (goal === "muscle-gain") {
+                warmupStr = "进行 8 分钟全身各关节环绕，特别加强肩袖肌群、腕关节及膝关节的活动度激活，防止抗阻发生扭伤。";
+                mainStr = `力量力量增肌训练：【标准自重深蹲 15次/组 + 标准跪姿或标准俯卧撑 12次/组 + 三头肌长凳反向屈伸 10次】，连续完成 4-5 组。${level === 'advanced' ? '可考虑增加额外阻力负重' : '零基础请注重慢速离心阶段收缩'}。`;
+                cooldownStr = "拉伸大胸肌、背阔肌及下肢肌肉，采用拉伸带辅助，缓解肌肉紧张，防范肌肉僵硬。";
+                dietStr = "需处于适度“热量盈余”状态。每天确保摄入足量每公斤体重 1.2-1.5g 的优质蛋白质，训练后半小时内补充碳水和高蛋白。";
+                safetyStr = "抗阻发力时切记不要憋气（避免产生瓦氏效应导致血压骤升头晕）。遵循向心发力呼气、离心还原吸气的规律。";
+                commentStr = "该处方重在通过渐进性超负荷原则，深度激活运动单位，破坏肌纤维促成良性肥大，请保持高质量的睡眠协助肌肉合成。";
+            } else if (goal === "cardio") {
+                warmupStr = "低速慢跑 800 米，随后进行脚踝、膝膝关节的抗压动态操，让心脏逐步适应随后的高心率刺激。";
+                mainStr = "靶向心肺耐力强化：采取【法特莱克变速跑模式】或【400米变速跑：直道全力冲刺，弯道慢跑调整】，交替持续 15-20 分钟。";
+                cooldownStr = "重点拉伸小腿（比目鱼肌、腓肠肌）以及大腿后侧肌群（腘绳肌），拍打下肢肌肉促进血液回流。";
+                dietStr = "注重复杂碳水（如燕麦、红薯）的日常储备，为持久耐力训练提供源源不断的肌糖原供给，及时补充电解质水。";
+                safetyStr = "耐力突击运动中应避免突然彻底停下（极易发生重力性休克）。运动完必须通过慢走缓步降速直至心率低于100bpm。";
+                commentStr = "心肺功能是体质健康的核心支柱。该方案能显著提升最大摄氧量 (VO2 max)，对长跑体测或日常精力有巨大收益。";
+            } else { // 久坐放松
+                warmupStr = "进行5分钟轻柔的颈椎“米”字操、双肩向后环绕以及胸腔深度舒展呼吸。";
+                mainStr = "体态纠正与舒缓：【猫牛式伸展 12次/组，持续3组】 + 【靠墙W字伸展 15次，激活上背部弱化肌群】 + 【髂腰肌弓步蹲静态拉伸 30秒/侧】。";
+                cooldownStr = "全身放松，闭眼进行腹式呼吸 3 分钟，配合轻度冥想，全面降低交感神经兴奋度。";
+                dietStr = "控制全天总热量，避免由于缺乏运动引发代谢率滑坡。多饮水（每日2000ml以上），有助于减轻肌肉由于酸性代谢产物积聚的僵硬。";
+                safetyStr = "所有拉伸和体态纠正动作只需感到有明显的肌肉牵拉感、轻微酸胀即可，切忌暴力过度拉长引发肌肉防御性痉挛或撕裂。";
+                commentStr = "长时间面对电脑与书桌容易诱发上交叉综合征。本处方旨在通过拉伸紧张肌群、强化松弛肌群，从根本上重塑核心体态。";
+            }
+
+            document.getElementById('res-warmup').innerText = warmupStr;
+            document.getElementById('res-main').innerText = mainStr;
+            document.getElementById('res-cooldown').innerText = cooldownStr;
+            document.getElementById('res-diet').innerText = dietStr;
+            document.getElementById('res-safety').innerText = safetyStr;
+            document.getElementById('res-comment').innerText = commentStr;
+
+            // 显示结果大屏
+            loading.classList.add('hidden');
+            result.classList.remove('hidden');
+        }
+
+        // 动作纠错多题互动模拟数据库
+        const quizData = [
+            {
+                title: "当前动作：标准深蹲 (Squat)",
+                question: "在上图所示的自重深蹲动作中，AI检测到膝盖严重超过脚尖，且重心前倾。此时最主要的潜在运动风险是什么？",
+                options: [
+                    "引发大腿前侧四头肌强烈酸痛，降低减脂塑形的效果。",
+                    "髌骨与膝关节腱鞘承受过大的剪切力，易导致髌骨软化症或前交叉韧带慢性损伤。",
+                    "容易导致腰椎间盘过度受压，进而诱发急性的下背部肌肉拉伤。"
+                ],
+                correct: 1,
+                analysis: "【正解：B】深蹲时如果重心过度前倾且膝盖超脚尖过多，身体力矩会发生偏移，导致本该由大腿和臀部肌肉分担的重力，极大地压迫在膝关节处。长期这样练习会严重挫伤关节软骨。纠正要领：想象身后有一把椅子，先屈髋（屁股向后坐）再屈膝，让重心垂直落于脚跟中后部。",
+                svgAdjust: () => {
+                    document.getElementById('quiz-svg-shin').setAttribute('x2', '140');
+                    document.getElementById('quiz-error-circle').classList.remove('hidden');
+                    document.getElementById('quiz-error-cross').classList.remove('hidden');
+                    document.getElementById('live-angle-1').innerText = "22° (标准)";
+                    document.getElementById('live-angle-1').className = "text-emerald-400";
+                    document.getElementById('live-angle-2').innerText = "84° (过载)";
+                    document.getElementById('live-angle-2').className = "text-rose-400";
+                }
+            },
+            {
+                title: "当前动作：标准俯卧撑 (Push-up)",
+                question: "在模拟俯卧撑测试时，AI检测到学习者的骨骼核心连线（头-肩-髋-踝）中，盆骨重度塌陷（塌腰）。对此教学改进建议是：",
+                options: [
+                    "应该大幅度增大两手之间的间距，从而借用更多胸大肌外侧的力量。",
+                    "立刻用意念进行头部后仰，以便抬高视线，拉动身体整体中线向上。",
+                    "必须强制收紧腹直肌与臀大肌，骨骼保持盆骨后倾，使核心肌群形成坚固的抗伸展整体。"
+                ],
+                correct: 2,
+                analysis: "【正解：C】塌腰做俯卧撑说明核心力量极度涣散脱节。这样不仅无法有效锻炼上肢力量，还会让腹腔脏器下压，导致腰椎（下背部）产生超负荷的代偿挤压，极易产生腰痛。要求：全身绷紧成一根平直的钢条，再进行曲肘下压。",
+                svgAdjust: () => {
+                    // 动态微调骨骼动画参数模拟俯卧撑状态
+                    document.getElementById('quiz-svg-shin').setAttribute('x2', '165');
+                    document.getElementById('quiz-error-circle').classList.add('hidden');
+                    document.getElementById('quiz-error-cross').classList.add('hidden');
+                    document.getElementById('live-angle-1').innerText = "45° (塌腰僵硬)";
+                    document.getElementById('live-angle-1').className = "text-rose-400";
+                    document.getElementById('live-angle-2').innerText = "172° (正常)";
+                    document.getElementById('live-angle-2').className = "text-emerald-400";
+                }
+            }
+        ];
+
+        let currentQuizIndex = 0;
+
+        function loadQuiz(index) {
+            const quiz = quizData[index];
+            document.getElementById('quiz-pose-title').innerText = quiz.title;
+            document.getElementById('quiz-question').innerText = quiz.question;
+            
+            const optionsBox = document.getElementById('quiz-options');
+            optionsBox.innerHTML = '';
+            
+            quiz.options.forEach((opt, idx) => {
+                const label = String.fromCharCode(65 + idx);
+                optionsBox.innerHTML += `
+                    <button onclick="checkQuizAnswer(${idx}, this)" class="w-full text-left text-xs p-3 border border-slate-200 hover:border-indigo-500 rounded-xl transition flex items-start gap-3 bg-white">
+                        <span class="bg-slate-100 font-bold px-1.5 py-0.5 rounded text-slate-600 shrink-0">${label}</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            quiz.svgAdjust();
+        }
+
+        function checkQuizAnswer(selectedIndex, clickedBtn) {
+            const quiz = quizData[currentQuizIndex];
+            const feedbackEl = document.getElementById('quiz-feedback');
+            
+            // 禁用当前题目的所有选项点击
+            const allButtons = document.getElementById('quiz-options').querySelectorAll('button');
+            allButtons.forEach(btn => btn.disabled = true);
+
+            feedbackEl.classList.remove('hidden');
+            if (selectedIndex === quiz.correct) {
+                clickedBtn.className = "w-full text-left text-xs p-3 border border-emerald-500 bg-emerald-50 text-emerald-950 rounded-xl transition flex items-start gap-3 font-medium shadow-sm";
+                feedbackEl.className = "p-4 rounded-xl text-xs space-y-1 bg-emerald-50 text-emerald-900 border border-emerald-200 animate-fadeIn";
+                feedbackEl.innerHTML = `<p class="font-bold flex items-center gap-1"><i data-lucide='check-circle-2' class='w-4 h-4 text-emerald-600'></i> 恭喜你，回答完全正确！</p><p class='mt-1 text-slate-600'>${quiz.analysis}</p>`;
+            } else {
+                clickedBtn.className = "w-full text-left text-xs p-3 border border-rose-500 bg-rose-50 text-rose-950 rounded-xl transition flex items-start gap-3 font-medium shadow-sm";
+                feedbackEl.className = "p-4 rounded-xl text-xs space-y-1 bg-rose-50 text-rose-900 border border-rose-200 animate-fadeIn";
+                feedbackEl.innerHTML = `<p class="font-bold flex items-center gap-1"><i data-lucide='alert-triangle' class='w-4 h-4 text-rose-600'></i> 选项判断有误，请注意防范此类安全风险！</p><p class='mt-1 text-slate-600'>${quiz.analysis}</p>`;
+            }
+            lucide.createIcons();
+        }
+
+        function loadNextQuiz() {
+            currentQuizIndex = (currentQuizIndex + 1) % quizData.length;
+            loadQuiz(currentQuizIndex);
+        }
+
+        // 页面首次加载时渲染第一题
+        window.onload = function() {
+            loadQuiz(0);
+        }
+    </script>
+</body>
+</html>
